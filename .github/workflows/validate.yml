@@ -1,0 +1,32 @@
+name: validate against perch
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: this-widget
+      - uses: actions/checkout@v4
+        with:
+          repository: mayukh4/perch
+          path: perch
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: perch/package-lock.json
+      - name: Install perch
+        run: cd perch && npm ci
+      - name: Drop this widget in
+        run: |
+          ID=$(node -p "require('./this-widget/widget/widget.json').id")
+          echo "Widget id: $ID"
+          cp -r this-widget/widget "perch/widgets/$ID"
+      - name: Registry, typecheck, build
+        run: cd perch && npm run registry && npm run typecheck && npm run build

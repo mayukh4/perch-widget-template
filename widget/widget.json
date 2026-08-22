@@ -1,0 +1,22 @@
+{
+  "id": "hello",
+  "name": "Hello",
+  "description": "The template widget. A greeting, the date, and proof the whole loop works.",
+  "refresh": "never",
+  "defaultSize": { "w": 3, "h": 2 },
+  "minSize": { "w": 2, "h": 1 },
+  "maxSize": { "w": 6, "h": 3 },
+  "config": {
+    "name": {
+      "type": "string",
+      "label": "Greet who",
+      "default": "world",
+      "hint": "The screen says hello to this."
+    },
+    "shout": {
+      "type": "boolean",
+      "label": "All caps",
+      "default": false
+    }
+  }
+}
